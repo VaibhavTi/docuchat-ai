@@ -1,3 +1,22 @@
+import os
+from dotenv import load_dotenv
+
+# Load from .env.local file
+load_dotenv('.env.local')  # Specify the exact file name
+
+# Get API keys
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+
+# Verify keys are loaded
+if not GROQ_API_KEY:
+    raise ValueError("GROQ_API_KEY not found in .env.local")
+if not GOOGLE_API_KEY:
+    raise ValueError("GOOGLE_API_KEY not found in .env.local")
+
+print("✅ API Keys loaded successfully")  # Optional: for debugging
+
+
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
@@ -26,10 +45,6 @@ from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 from langchain_core.documents import Document
 from langchain_community.embeddings import HuggingFaceBgeEmbeddings
 import chromadb
-
-# ==================== CONFIG ====================
-GROQ_API_KEY = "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"
-GOOGLE_API_KEY = "AIzaSyCPcu-fcN4md-3AtdK2V5_sAhkX8W1Nl0Q"
 
 GROQ_MODEL = "llama-3.3-70b-versatile"
 
