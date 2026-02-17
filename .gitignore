@@ -1,0 +1,16 @@
+echo # Python > .gitignore
+echo __pycache__/ >> .gitignore
+echo *.py[cod] >> .gitignore
+echo venv/ >> .gitignore
+echo env/ >> .gitignore
+echo ENV/ >> .gitignore
+echo .venv/ >> .gitignore
+echo chat_histories/ >> .gitignore
+echo chat_history.json >> .gitignore
+echo chat_history/ >> .gitignore
+echo chroma_db/ >> .gitignore
+echo knowledge_base/ >> .gitignore
+echo uploaded_files/ >> .gitignore
+echo uploads/ >> .gitignore
+echo *.db >> .gitignore
+echo .env >> .gitignore
